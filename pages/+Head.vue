@@ -4,29 +4,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <title>{{ pageTitle }}</title>
-  <meta name="description" :content="pageDescription" />
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <!-- title and description come from +title.ts and +description.ts -->
+  <meta name="robots" :content="seo.noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'" />
   <link rel="canonical" :href="canonicalUrl" />
+  <link v-for="a in seo.alternates" :key="a.lang" rel="alternate" :hreflang="a.lang" :href="a.href" />
+  <link v-if="seo.feed" rel="alternate" type="application/rss+xml" title="RSS" :href="seo.feed" />
 
-  <meta property="og:type" content="restaurant" />
+  <meta property="og:type" :content="seo.type ?? 'restaurant'" />
   <meta property="og:site_name" content="Bellegems Friethuisje" />
-  <meta property="og:title" :content="pageTitle" />
-  <meta property="og:description" :content="pageDescription" />
+  <meta property="og:title" :content="seo.title" />
+  <meta property="og:description" :content="seo.description" />
   <meta property="og:url" :content="canonicalUrl" />
-  <meta property="og:image" content="https://www.bellegemsfriethuisje.be/site/hero.webp" />
-  <meta property="og:image:alt" content="Bellegems Friethuisje – buiten" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="800" />
-  <meta property="og:locale" content="nl_BE" />
-  <meta property="og:locale:alternate" content="fr_BE" />
+  <meta property="og:image" :content="image" />
+  <meta property="og:image:alt" :content="seo.imageAlt || 'Bellegems Friethuisje – buiten'" />
+  <meta v-if="!seo.image" property="og:image:width" content="1200" />
+  <meta v-if="!seo.image" property="og:image:height" content="800" />
+  <meta property="og:locale" :content="isFrench ? 'fr_BE' : 'nl_BE'" />
+  <meta property="og:locale:alternate" :content="isFrench ? 'nl_BE' : 'fr_BE'" />
+  <meta v-if="seo.publishedAt" property="article:published_time" :content="seo.publishedAt" />
+  <meta v-if="seo.updatedAt" property="article:modified_time" :content="seo.updatedAt" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" :content="pageTitle" />
-  <meta name="twitter:description" :content="pageDescription" />
-  <meta name="twitter:image" content="https://www.bellegemsfriethuisje.be/site/hero.webp" />
+  <meta name="twitter:title" :content="seo.title" />
+  <meta name="twitter:description" :content="seo.description" />
+  <meta name="twitter:image" :content="image" />
 
-  <component :is="'script'" type="application/ld+json" v-text="jsonLd" />
+  <JsonLd :data="business" />
+  <JsonLd v-for="(entry, i) in seo.jsonLd" :key="i" :data="entry" />
 
   <!-- Google Analytics loader (bootstrap runs in +onCreateApp.ts) -->
   <component
@@ -41,39 +45,21 @@
 import './tailwind.css'
 import { computed } from 'vue'
 import { usePageContext } from 'vike-vue/usePageContext'
+import { seoFor } from '../lib/seo'
+import JsonLd from '../components/JsonLd'
 
 const ctx = usePageContext()
 const BASE_URL = 'https://www.bellegemsfriethuisje.be'
 
-const path = computed(() => ctx.urlPathname ?? '/')
-const canonicalUrl = computed(() => BASE_URL + path.value)
-
-const PAGE_META: Record<string, { title: string; description: string }> = {
-  '/': {
-    title: 'Bellegems Friethuisje – Meer dan een frituur alleen',
-    description: 'Bellegems Friethuisje in Bellegem – kwaliteitskeuken, verse kroketten en goudgele frietjes. Al meer dan 20 jaar langs de steenweg Kortrijk–Doornik. 250+ zitplaatsen.',
-  },
-  '/menu': {
-    title: 'Menu – Bellegems Friethuisje',
-    description: 'Bekijk het volledige menu van Bellegems Friethuisje. Verse frietjes, kroketten, maaltijden, sauzen en meer. Vers bereid, elke dag opnieuw.',
-  },
-  '/locaties': {
-    title: 'Locaties & Openingsuren – Bellegems Friethuisje',
-    description: 'Bellegems Friethuisje vind je op Doornikserijksweg 134, 8510 Bellegem. Bekijk onze openingsuren, telefoonnummer en routebeschrijving.',
-  },
-  '/reservaties': {
-    title: 'Reserveer een tafel – Bellegems Friethuisje',
-    description: 'Kom je met een grote groep? Reserveer een tafel bij Bellegems Friethuisje. Aanbevolen voor 10 of meer personen. Wij zorgen voor de rest.',
-  },
-}
-
-const pageTitle = computed(() => PAGE_META[path.value]?.title ?? 'Bellegems Friethuisje')
-const pageDescription = computed(() => PAGE_META[path.value]?.description ?? 'Meer dan een frituur alleen – Bellegems Friethuisje')
+const seo = computed(() => seoFor(ctx))
+const canonicalUrl = computed(() => seo.value.canonical ?? BASE_URL + (ctx.urlPathname ?? '/'))
+const image = computed(() => seo.value.image || `${BASE_URL}/site/hero.webp`)
+const isFrench = computed(() => (ctx.data as { lang?: string } | undefined)?.lang === 'fr')
 
 const _rawGaId = import.meta.env.PUBLIC_ENV__GOOGLE_ANALYTICS as string | undefined
 const gaId = _rawGaId && !_rawGaId.includes('XXXX') ? _rawGaId : null
 
-const jsonLd = computed(() => JSON.stringify({
+const business = {
   '@context': 'https://schema.org',
   '@type': 'FoodEstablishment',
   name: 'Bellegems Friethuisje',
@@ -126,5 +112,5 @@ const jsonLd = computed(() => JSON.stringify({
     { '@type': 'LocationFeatureSpecification', name: 'Takeout', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'GroupsAllowed', value: true },
   ],
-}))
+}
 </script>

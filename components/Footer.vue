@@ -83,6 +83,10 @@ const { t } = useLang();
 const navLinks = computed(() => [
   { href: "/", label: t({ nl: "Home", fr: "Accueil" }) },
   { href: "/menu", label: t({ nl: "Ons menu", fr: "Notre menu" }) },
+  {
+    href: t({ nl: "/actueel", fr: "/fr/actualites" }),
+    label: t({ nl: "Actueel", fr: "Actualités" }),
+  },
   { href: "/locaties", label: t({ nl: "Locaties", fr: "Emplacements" }) },
 ]);
 </script>

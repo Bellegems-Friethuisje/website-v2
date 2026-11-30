@@ -17,5 +17,10 @@
       ]
     }
   ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+  "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/actueel/feed.xml", "destination": "/api/feed?lang=nl" },
+    { "source": "/fr/actualites/feed.xml", "destination": "/api/feed?lang=fr" },
+    { "source": "/(.*)", "destination": "/api/index" }
+  ]
 }

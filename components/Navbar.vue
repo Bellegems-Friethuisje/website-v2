@@ -135,17 +135,24 @@ import { ref, computed } from 'vue'
 import { usePageContext } from 'vike-vue/usePageContext'
 import { useLang } from '../composables/useLang'
 
-const { lang, t, setLang } = useLang()
+const { lang, t, setLang: storeLang } = useLang()
 const pageContext = usePageContext()
 const mobileOpen = ref(false)
 
 const navLinks = computed(() => [
   { href: '/', label: t({ nl: 'Home', fr: 'Accueil' }) },
   { href: '/menu', label: t({ nl: 'Ons menu', fr: 'Notre menu' }) },
+  { href: t({ nl: '/actueel', fr: '/fr/actualites' }), label: t({ nl: 'Actueel', fr: 'Actualités' }) },
   { href: '/locaties', label: t({ nl: 'Locaties', fr: 'Emplacements' }) },
   { href: '/reservaties', label: t({ nl: 'Reservatie', fr: 'Réservation' }) },
   { href: '/sollicitatie', label: t({ nl: 'Solliciteer', fr: 'Postuler' }) },
 ])
+
+function setLang(next: 'nl' | 'fr') {
+  const paths = (pageContext.data as { langPaths?: Record<'nl' | 'fr', string> } | undefined)?.langPaths
+  if (!paths) return storeLang(next)
+  if (next !== lang.value) window.location.href = paths[next]
+}
 
 function isActive(href: string): boolean {
   const path = pageContext.urlPathname

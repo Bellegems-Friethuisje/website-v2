@@ -61,6 +61,8 @@
   <!-- Festive banner -->
   <FestiveBanner />
 
+  <PinnedPosts />
+
   <!-- Our story — timeline -->
   <section class="max-w-5xl mx-auto px-4 lg:px-0 py-20">
     <div class="grid lg:grid-cols-5 gap-12 items-start">
@@ -688,6 +690,7 @@ import { getIsOpen } from "../../composables/useIsOpen";
 import { useOrder } from "../../composables/useOrder";
 import MenuCard from "../../components/MenuCard.vue";
 import FestiveBanner from "../../components/FestiveBanner.vue";
+import PinnedPosts from "../../components/actueel/PinnedPosts.vue";
 import OpenBadge from "../../components/OpenBadge.vue";
 import bellegems from "../../data/locations/bellegems.json";
 import takeaway from "../../data/locations/takeaway.json";

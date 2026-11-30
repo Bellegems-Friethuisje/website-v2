@@ -16,6 +16,20 @@ import Footer from '../components/Footer.vue'
 import OrderBar from '../components/OrderBar.vue'
 import PreorderInfoModal from '../components/PreorderInfoModal.vue'
 import { useOrder } from '../composables/useOrder'
+import { onMounted, watch } from 'vue'
+import { usePageContext } from 'vike-vue/usePageContext'
+import { useLang } from '../composables/useLang'
 
 const { showIntro, introSource, closeIntro } = useOrder()
+
+// Keep the chosen language when leaving a page that has a language in its URL.
+const pageContext = usePageContext()
+const { setLang } = useLang()
+onMounted(() => {
+  watch(
+    () => (pageContext.data as { lang?: 'nl' | 'fr' } | undefined)?.lang,
+    (lang) => lang && setLang(lang),
+    { immediate: true },
+  )
+})
 </script>

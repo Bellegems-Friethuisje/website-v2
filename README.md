@@ -44,3 +44,16 @@ SSR is enabled by default. You can [disable it](https://vike.dev/ssr) for all or
 
 You can [enable/disable HTML streaming](https://vike.dev/stream) for all or specific pages.
 
+## Actueel
+
+Posts are written in ordermailing (menu item **Actueel**, admins only) and shown at `/actueel` and `/fr/actualites`.
+
+| Variable | Where | Purpose |
+|---|---|---|
+| `ACTUEEL_SECRET` | website and ordermailing, same value | cache purge, preview links |
+| `CRON_SECRET` | ordermailing | daily Supabase keep-alive and data cleanup |
+| `ORDERMAILING_URL` | website, optional | defaults to the live ordermailing domain |
+| `WEBSITE_URL` | ordermailing, optional | defaults to the live website domain |
+
+`/sitemap.xml` is generated on request and includes published posts.
+
