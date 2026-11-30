@@ -1,7 +1,10 @@
 <template>
   <!-- Keyed so block state (votes, forms) resets when moving between posts. -->
   <div :key="post.id">
-    <p v-if="data.preview" class="bg-gray-900 px-4 py-2 text-center text-sm font-bold text-white">Voorbeeld — dit is nog niet zo zichtbaar voor bezoekers.</p>
+    <p v-if="data.preview" class="bg-gray-900 px-4 py-2 text-center text-sm font-bold text-white">
+      Voorbeeld — dit is nog niet zo zichtbaar voor bezoekers.
+      <span v-if="fr && !post.alternates.fr" class="block font-normal text-orange-300">De Franse versie is nog niet nagekeken en opgeslagen. Tekst zonder vertaling staat in het Nederlands.</span>
+    </p>
     <article class="mx-auto max-w-2xl px-4 py-10">
       <a :href="base" class="text-sm font-bold text-orange-500">← {{ fr ? 'Actualités' : 'Actueel' }}</a>
       <header class="mt-4">

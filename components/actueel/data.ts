@@ -102,7 +102,10 @@ export async function previewData(pageContext: PageContextServer) {
   }
   if (response.forbidden) throw render(403, 'Deze voorbeeldlink is verlopen. Klik opnieuw op "Voorbeeld".')
   if (!response.post) throw render(404)
-  return buildArticle(lang, response.post, [], true)
+  const article = await buildArticle(lang, response.post, [], true)
+  // The language switch stays in the preview: a draft has no public URL yet.
+  const query = `?${new URLSearchParams({ id, token })}`
+  return { ...article, langPaths: { nl: `${PATHS.nl}/preview${query}`, fr: `${PATHS.fr}/preview${query}` } }
 }
 
 async function buildArticle(lang: Lang, post: PostDetail, related: PostSummary[], preview: boolean) {
