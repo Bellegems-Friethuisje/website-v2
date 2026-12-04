@@ -31,14 +31,6 @@
 
   <JsonLd :data="business" />
   <JsonLd v-for="(entry, i) in seo.jsonLd" :key="i" :data="entry" />
-
-  <!-- Google Analytics loader (bootstrap runs in +onCreateApp.ts) -->
-  <component
-    v-if="gaId"
-    :is="'script'"
-    :async="true"
-    :src="`https://www.googletagmanager.com/gtag/js?id=${gaId}`"
-  />
 </template>
 
 <script setup lang="ts">
@@ -55,9 +47,6 @@ const seo = computed(() => seoFor(ctx))
 const canonicalUrl = computed(() => seo.value.canonical ?? BASE_URL + (ctx.urlPathname ?? '/'))
 const image = computed(() => seo.value.image || `${BASE_URL}/site/hero.webp`)
 const isFrench = computed(() => (ctx.data as { lang?: string } | undefined)?.lang === 'fr')
-
-const _rawGaId = import.meta.env.PUBLIC_ENV__GOOGLE_ANALYTICS as string | undefined
-const gaId = _rawGaId && !_rawGaId.includes('XXXX') ? _rawGaId : null
 
 const business = {
   '@context': 'https://schema.org',

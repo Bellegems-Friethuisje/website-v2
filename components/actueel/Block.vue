@@ -125,12 +125,12 @@
 
   <!-- Actions -->
   <div v-else-if="block.type === 'button' && d.url && d.label" class="text-center">
-    <a :href="d.url" v-bind="external(d.url)" :class="['inline-block rounded-xl px-7 py-3.5 text-sm font-bold', d.style === 'secondary' ? 'border border-gray-200 bg-white text-gray-800 hover:border-orange-300' : orange]">{{ d.label }}</a>
+    <a :href="d.url" v-bind="external(d.url)" @click="trackEvent('actueel_button_click', { target: d.url, label: d.label })" :class="['inline-block rounded-xl px-7 py-3.5 text-sm font-bold', d.style === 'secondary' ? 'border border-gray-200 bg-white text-gray-800 hover:border-orange-300' : orange]">{{ d.label }}</a>
   </div>
   <div v-else-if="block.type === 'cta'" class="rounded-2xl bg-orange-500 p-7 text-white">
     <h3 class="text-xl font-extrabold">{{ d.kind === 'job' ? t('Kom je bij ons werken?', 'Envie de travailler chez nous ?') : t('Reserveren?', 'Réserver ?') }}</h3>
     <p class="mt-2 whitespace-pre-line text-sm text-orange-100">{{ d.text || (d.kind === 'job' ? t('Wij zoeken enthousiaste collega’s.', 'Nous cherchons des collègues enthousiastes.') : t('Zin om langs te komen met een grotere groep?', 'Envie de venir avec un groupe ?')) }}</p>
-    <a :href="d.kind === 'job' ? '/sollicitatie' : '/reservaties'" class="mt-4 inline-block rounded-xl bg-white px-5 py-2.5 font-bold text-orange-500 hover:bg-orange-100">{{ d.kind === 'job' ? t('Solliciteer', 'Postuler') : t('Reserveer hier', 'Réservez ici') }}</a>
+    <a :href="d.kind === 'job' ? '/sollicitatie' : '/reservaties'" @click="trackEvent(d.kind === 'job' ? 'job_click' : 'reservation_click', { source: 'actueel' })" class="mt-4 inline-block rounded-xl bg-white px-5 py-2.5 font-bold text-orange-500 hover:bg-orange-100">{{ d.kind === 'job' ? t('Solliciteer', 'Postuler') : t('Reserveer hier', 'Réservez ici') }}</a>
   </div>
   <div v-else-if="block.type === 'contact'" :class="[card, 'p-6']">
     <h3 :class="title">📍 {{ shop.name }}</h3>
@@ -160,6 +160,7 @@ import { computed } from 'vue'
 import shop from '../../data/locations/bellegems.json'
 import RichText from './RichText'
 import Video from './Video.vue'
+import { trackEvent } from '../../composables/useAnalytics'
 import Gallery from './Gallery.vue'
 import Faq from './Faq.vue'
 import BeforeAfter from './BeforeAfter.vue'

@@ -68,7 +68,12 @@
     </div>
 
     <div class="bg-orange-500 py-2 text-center">
-      <p class="text-white text-xs">© 2026 Bellegems Friethuisje</p>
+      <p class="text-white text-xs">
+        © 2026 Bellegems Friethuisje ·
+        <button type="button" class="underline" @click="reopen">
+          {{ t({ nl: "Cookie-instellingen", fr: "Paramètres des cookies" }) }}
+        </button>
+      </p>
     </div>
   </footer>
 </template>
@@ -76,9 +81,11 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useLang } from "../composables/useLang";
+import { useConsent } from "../composables/useConsent";
 import { trackEvent } from "../composables/useAnalytics";
 
 const { t } = useLang();
+const { reopen } = useConsent();
 
 const navLinks = computed(() => [
   { href: "/", label: t({ nl: "Home", fr: "Accueil" }) },

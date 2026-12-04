@@ -7,6 +7,7 @@
     <Footer />
     <OrderBar />
     <PreorderInfoModal :open="showIntro" :source="introSource" @close="closeIntro" />
+    <CookieBanner />
   </div>
 </template>
 
@@ -14,6 +15,7 @@
 import Navbar from '../components/Navbar.vue'
 import Footer from '../components/Footer.vue'
 import OrderBar from '../components/OrderBar.vue'
+import CookieBanner from '../components/CookieBanner.vue'
 import PreorderInfoModal from '../components/PreorderInfoModal.vue'
 import { useOrder } from '../composables/useOrder'
 import { onMounted, watch } from 'vue'
