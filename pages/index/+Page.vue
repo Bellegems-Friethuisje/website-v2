@@ -456,9 +456,9 @@
     <!-- Featured dish -->
     <div class="rounded-2xl overflow-hidden mb-5 relative h-64 group">
       <picture>
-        <source srcset="/site/featured-halfhaantje.avif" type="image/avif" />
-        <source srcset="/site/featured-halfhaantje.webp" type="image/webp" />
-        <img src="/site/featured-halfhaantje.webp" alt="Half haantje" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <source srcset="/site/featured-halfhaantje-v2.avif" type="image/avif" />
+        <source srcset="/site/featured-halfhaantje-v2.webp" type="image/webp" />
+        <img src="/site/featured-halfhaantje-v2.webp" alt="Half haantje" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
       </picture>
       <div
         class="absolute inset-0 bg-gradient-to-r from-gray-900/80 to-transparent flex items-end p-6"

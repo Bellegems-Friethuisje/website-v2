@@ -58,6 +58,9 @@ const manualMap = {
   'mozzarellasticks': ['gluten','milk'],                  // "Mozarellasticks"
   'kaassouffle': ['gluten','milk'],                       // "Kaassoufflé"
   // Dishes
+  'julientje': ['celery','eggs','gluten','milk','mustard','soy','sulphites'],
+  'romboutje': ['celery','eggs','gluten','milk','mustard','soy','sulphites'],
+  'salade calamares': ['celery','gluten','molluscs','soy'], // QGuard "Calamares"
   'scampi met zoete roomsaus': ['crustaceans','milk','mustard'],
   'salade scampi': ['celery','crustaceans','eggs','gluten','soy','sulphites'],
   'bicky natuur': ['gluten','sesame'],

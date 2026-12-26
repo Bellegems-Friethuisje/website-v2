@@ -165,6 +165,38 @@
       "allergens": []
     },
     {
+      "id": 354,
+      "category": "friet",
+      "emoji": "🍟",
+      "nl": {
+        "name": "Julientje",
+        "description": "Het bekende bordje uit Gent met stoofvleessaus, mayonaise en een viandel."
+      },
+      "fr": {
+        "name": "Julientje",
+        "description": "La célèbre assiette de Gand avec sauce carbonnade, mayonnaise et une viandel."
+      },
+      "price": 9.9,
+      "image": "/menu/gerechten/julientje.webp",
+      "allergens": ["celery", "eggs", "gluten", "milk", "mustard", "soy", "sulphites"]
+    },
+    {
+      "id": 355,
+      "category": "friet",
+      "emoji": "🍟",
+      "nl": {
+        "name": "Romboutje",
+        "description": "Het broertje van het Julientje met joppiesaus, mexicano en verse uitjes."
+      },
+      "fr": {
+        "name": "Romboutje",
+        "description": "Le petit frère du Julientje avec sauce joppie, mexicano et oignons frais."
+      },
+      "price": 9.9,
+      "image": "/menu/gerechten/romboutje.webp",
+      "allergens": ["celery", "eggs", "gluten", "milk", "mustard", "soy", "sulphites"]
+    },
+    {
       "": "",
       "__COMMENT__": "Koude sauzen"
     },
@@ -1495,7 +1527,7 @@
         "description": "Un de nos classiques, mijoté dans la bière brune."
       },
       "price": 16,
-      "image": "/menu/plats/toofvlees.webp",
+      "image": "/menu/gerechten/stoofvlees.webp",
       "sides": ["friet", "puree", "pasta"],
       "childVersion": true,
       "allergens": ["gluten", "milk", "mustard", "soy", "sulphites"],
@@ -1515,7 +1547,7 @@
         "description": "Croquettes de poulet crémeuses en sauce blanche."
       },
       "price": 14,
-      "image": "/menu/plats/volauvent.webp",
+      "image": "/menu/gerechten/vol-au-vent.webp",
       "sides": ["friet", "puree", "pasta"],
       "childVersion": true,
       "allergens": ["eggs", "gluten", "milk"],
@@ -1535,7 +1567,7 @@
         "description": "Boulettes maison en sauce tomate généreuse."
       },
       "price": 14,
-      "image": "/menu/plats/balletjes.webp",
+      "image": "/menu/gerechten/balletjes.webp",
       "sides": ["friet", "puree", "pasta"],
       "childVersion": true,
       "allergens": ["celery", "gluten", "milk", "mustard", "soy"],
@@ -1555,7 +1587,7 @@
         "description": "Chicons gratinés enveloppés de jambon."
       },
       "price": 15.2,
-      "image": "/menu/plats/witloof.webp",
+      "image": "/menu/gerechten/witloof.webp",
       "sides": ["friet", "puree", "pasta"],
       "childVersion": false,
       "allergens": ["eggs", "gluten", "milk"],
@@ -1574,7 +1606,7 @@
         "description": "Demi-poulet grillé juteux."
       },
       "price": 14.7,
-      "image": "/menu/plats/halfhaantje.webp",
+      "image": "/menu/gerechten/half-haantje.webp",
       "sides": ["friet", "puree", "pasta"],
       "childVersion": false,
       "allergens": ["milk", "mustard"],
@@ -1594,7 +1626,7 @@
         "description": "Brochette de boeuf tendre maison."
       },
       "price": 19.7,
-      "image": "/menu/plats/rundbrochette.webp",
+      "image": "/menu/gerechten/rundsbrochette.webp",
       "sides": ["friet", "puree", "pasta"],
       "childVersion": false,
       "allergens": ["celery"],
@@ -1614,7 +1646,7 @@
         "description": "Cassolette crémeuse de poissons et fruits de mer."
       },
       "price": 19.5,
-      "image": "/menu/plats/vispannetje.webp",
+      "image": "/menu/gerechten/vispannetje.webp",
       "sides": ["friet", "puree", "pasta"],
       "childVersion": false,
       "allergens": ["celery", "crustaceans", "fish", "gluten", "milk"],
@@ -1634,7 +1666,7 @@
         "description": "Scampis en sauce crème douce."
       },
       "price": 16.5,
-      "image": "/menu/plats/scampicreme.webp",
+      "image": "/menu/gerechten/scampi-roomsaus.webp",
       "sides": ["friet", "puree", "pasta"],
       "childVersion": false,
       "allergens": ["crustaceans", "milk", "mustard"],
@@ -1653,7 +1685,7 @@
         "description": "Scampis en sauce diabolique épicée."
       },
       "price": 16.5,
-      "image": "/menu/plats/scampidiabolique.webp",
+      "image": "/menu/gerechten/scampi-diabolique.webp",
       "sides": ["friet", "puree", "pasta"],
       "childVersion": false,
       "allergens": ["crustaceans", "gluten", "milk"],
@@ -1672,7 +1704,7 @@
         "description": "Scampis en sauce curry aromatique."
       },
       "price": 16.5,
-      "image": "/menu/plats/scampicurry.webp",
+      "image": "/menu/gerechten/scampi-curry.webp",
       "sides": ["friet", "puree", "pasta"],
       "childVersion": false,
       "allergens": ["crustaceans", "gluten", "milk", "mustard", "sulphites"],
@@ -1691,7 +1723,7 @@
         "description": "Omelette légère au choix."
       },
       "price": 12.5,
-      "image": "/menu/plats/omelet.webp",
+      "image": "/menu/gerechten/omelet.webp",
       "sides": ["friet", "puree", "pasta"],
       "childVersion": true,
       "allergens": ["eggs", "milk"],
@@ -1711,7 +1743,7 @@
         "description": "Américain frais préparé avec garnitures classiques."
       },
       "price": 16,
-      "image": "/menu/plats/prepare.webp",
+      "image": "/menu/gerechten/americain-prepare.webp",
       "childVersion": true,
       "allergens": ["eggs", "mustard"],
       "pairsWith": [25],
@@ -1729,8 +1761,8 @@
         "name": "Steak tartare de bœuf",
         "description": "Steak tartare de bœuf préparé à la classique."
       },
-      "price": 15.5,
-      "image": "/menu/plats/steaktartare.webp",
+      "price": 16.5,
+      "image": "/menu/gerechten/steak-tartare.webp",
       "childVersion": true,
       "allergens": ["eggs", "mustard"],
       "options": ["side"]
@@ -1748,7 +1780,7 @@
         "description": "Pâté fermier artisanal de notre préparation."
       },
       "price": 14,
-      "image": "/menu/plats/boerenpate.webp",
+      "image": "/menu/gerechten/boerenpate.webp",
       "childVersion": true,
       "allergens": ["eggs", "milk", "mustard", "sulphites"],
       "options": ["side", "portion"]
@@ -1766,7 +1798,7 @@
         "description": "Charcuterie froide avec garnitures."
       },
       "price": 14.5,
-      "image": "/menu/plats/koudeschotel.webp",
+      "image": "/menu/gerechten/koude-schotel.webp",
       "childVersion": false,
       "allergens": ["celery", "eggs", "gluten", "milk", "mustard", "soy", "sulphites"],
       "options": ["side"]
@@ -1784,7 +1816,7 @@
         "description": "Tomate fraîche garnie de crevettes de la Mer du Nord."
       },
       "price": 23,
-      "image": "/menu/plats/tomaatgarnaal.webp",
+      "image": "/menu/gerechten/tomaat-garnaal.webp",
       "childVersion": true,
       "allergens": ["crustaceans", "eggs", "gluten", "milk", "soy"],
       "pairsWith": [25, 28],
@@ -1803,7 +1835,7 @@
         "description": "Tomate fraîche garnie de salade de thon."
       },
       "price": 14.2,
-      "image": "/menu/plats/tomaattonijn.webp",
+      "image": "/menu/gerechten/tomaat-tonijn.webp",
       "childVersion": true,
       "allergens": ["eggs", "fish", "milk", "mustard", "soy"],
       "options": ["side", "portion"]
@@ -1822,7 +1854,7 @@
         "description": "Salade de thon accompagnée de pêches."
       },
       "price": 14.2,
-      "image": "/menu/plats/tonijnperzik.webp",
+      "image": "/menu/gerechten/tonijn-perzik.webp",
       "childVersion": true,
       "allergens": ["eggs", "fish", "milk", "mustard", "soy"],
       "options": ["side", "portion"]
@@ -1841,7 +1873,7 @@
         "description": "Spaghetti bolognaise maison."
       },
       "price": 12,
-      "image": "/menu/plats/spaghetti.webp",
+      "image": "/menu/gerechten/spaghetti.webp",
       "childVersion": true,
       "allergens": ["celery", "gluten", "milk", "soy"],
       "options": ["portion"]
@@ -1859,7 +1891,7 @@
         "description": "Tagliatelli maison à la sauce carbonara crémeuse."
       },
       "price": 13,
-      "image": "/menu/plats/tagliatellecarbonara.webp",
+      "image": "/menu/gerechten/tagliatelle-carbonara.webp",
       "childVersion": true,
       "allergens": ["celery", "eggs", "gluten", "milk", "soy"],
       "options": ["portion"]
@@ -1877,7 +1909,7 @@
         "description": "Macaroni maison à la sauce viande et fromage."
       },
       "price": 12,
-      "image": "/menu/plats/macaroni.webp",
+      "image": "/menu/gerechten/macaroni.webp",
       "childVersion": true,
       "allergens": ["celery", "eggs", "gluten", "milk", "soy"],
       "options": ["portion"]
@@ -1895,7 +1927,7 @@
         "description": "Couches de pâtes à la sauce viande et béchamel."
       },
       "price": 12.5,
-      "image": "/menu/plats/lasagne.webp",
+      "image": "/menu/gerechten/lasagne.webp",
       "childVersion": false,
       "allergens": ["celery", "eggs", "gluten", "milk", "soy"]
     },
@@ -1912,7 +1944,7 @@
         "description": "Sandwich grillé au jambon et fromage fondu."
       },
       "price": 9.5,
-      "image": "/menu/plats/croque.webp",
+      "image": "/menu/gerechten/croque-monsieur.webp",
       "childVersion": false,
       "allergens": ["celery", "eggs", "gluten", "milk", "soy"]
     },
@@ -1967,7 +1999,7 @@
         "description": "Salade croustillante, filet de poulet, croûtons et sauce César."
       },
       "price": 13.7,
-      "image": "/menu/salades/caesar.webp",
+      "image": "/menu/gerechten/salade-caesar.webp",
       "allergens": ["eggs", "gluten", "milk", "mustard"],
       "options": ["dressing"]
     },
@@ -1984,7 +2016,7 @@
         "description": "Salade fraîche de légumes mélangés."
       },
       "price": 5.5,
-      "image": "/menu/salades/rauwkost.webp",
+      "image": "/menu/gerechten/salade-rauwkost.webp",
       "allergens": ["eggs", "mustard", "sulphites"],
       "options": ["dressing"]
     },
@@ -2001,8 +2033,25 @@
         "description": "Salade fraîche avec scampis sautés."
       },
       "price": 14.5,
-      "image": "/menu/salades/scampi.webp",
+      "image": "/menu/gerechten/salade-scampi.webp",
       "allergens": ["celery", "crustaceans", "eggs", "gluten", "soy", "sulphites"],
+      "options": ["dressing"]
+    },
+    {
+      "id": 356,
+      "category": "salade",
+      "emoji": "🥗",
+      "nl": {
+        "name": "Salade calamares",
+        "description": "Frisse salade met gefrituurde calamares en friet."
+      },
+      "fr": {
+        "name": "Salade de calamars",
+        "description": "Salade fraîche avec calamars frits et frites."
+      },
+      "price": 16.2,
+      "image": "/menu/gerechten/salade-calamares.webp",
+      "allergens": ["celery", "gluten", "molluscs", "soy"],
       "options": ["dressing"]
     },
     {
@@ -2018,7 +2067,7 @@
         "description": "Salade avec crevettes fraîches de la Mer du Nord."
       },
       "price": 16,
-      "image": "/menu/salades/noordzee.webp",
+      "image": "/menu/gerechten/salade-noordzee.webp",
       "allergens": ["crustaceans", "eggs", "fish", "gluten", "milk", "mustard", "soy"],
       "options": ["dressing"]
     },
@@ -2035,7 +2084,7 @@
         "description": "Salade fraîche avec de fromage de chèvre chaudes enveloppées de bacon."
       },
       "price": 13.1,
-      "image": "/menu/salades/geitenkaas.webp",
+      "image": "/menu/gerechten/salade-geitenkaas.webp",
       "allergens": ["gluten", "milk"],
       "options": ["dressing"]
     },
@@ -2052,7 +2101,7 @@
         "description": "Classique niçoise avec thon, olives et œuf dur."
       },
       "price": 13.7,
-      "image": "/menu/salades/nicoise.webp",
+      "image": "/menu/gerechten/salade-nicoise.webp",
       "allergens": ["eggs", "fish"],
       "options": ["dressing"]
     },
@@ -2069,7 +2118,7 @@
         "description": "Assiette de croquettes de fromage servie sur un lit de salade fraîche."
       },
       "price": 13.6,
-      "image": "/menu/salades/geitenkaas.webp",
+      "image": "/menu/gerechten/kaaskroketten.webp",
       "allergens": ["eggs", "gluten", "milk", "soy"]
     },
     {
@@ -2085,7 +2134,7 @@
         "description": "Assiette de croquettes de crevettes servie sur un lit de salade fraîche."
       },
       "price": 17.2,
-      "image": "/menu/salades/garnaalkroketten.webp",
+      "image": "/menu/gerechten/garnaalkroketten.webp",
       "allergens": ["celery", "crustaceans", "eggs", "gluten", "milk", "soy"]
     },
     {
